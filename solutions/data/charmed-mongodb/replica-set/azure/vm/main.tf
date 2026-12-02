@@ -144,6 +144,14 @@ module "mongodb_replica_set" {
     kind = "offer"
     url  = var.ldap_certificate_transfer_integration.url
   }
+  oauth_integration = var.oauth_integration == null ? null : {
+    kind = "offer"
+    url  = var.oauth_integration.url
+  }
+  oauth_certificate_transfer_integration = var.oauth_certificate_transfer_integration == null ? null : {
+    kind = "offer"
+    url  = var.oauth_certificate_transfer_integration.url
+  }
   vault_kv_integration = var.vault_kv_integration == null ? null : {
     kind = "offer"
     url  = var.vault_kv_integration.url

@@ -162,6 +162,37 @@ variable "self_signed_certificates" {
 
 # Integration variables
 
+variable "oauth_integration" {
+  description = "Optional existing OIDC offer. May be configured on its own, or together with oauth_certificate_transfer_integration when the issuer's TLS certificate is not publicly trusted."
+  type = object({
+    url = string
+  })
+  default = null
+
+  validation {
+    condition     = var.oauth_integration == null ? true : var.oauth_integration.url != ""
+    error_message = "oauth_integration.url must not be empty."
+  }
+}
+
+variable "oauth_certificate_transfer_integration" {
+  description = "Optional existing OIDC/OAuth certificate transfer offer, for when the issuer's TLS certificate is not publicly trusted. Requires oauth_integration to also be set."
+  type = object({
+    url = string
+  })
+  default = null
+
+  validation {
+    condition     = var.oauth_certificate_transfer_integration == null ? true : var.oauth_certificate_transfer_integration.url != ""
+    error_message = "oauth_certificate_transfer_integration.url must not be empty."
+  }
+
+  validation {
+    condition     = var.oauth_certificate_transfer_integration == null || var.oauth_integration != null
+    error_message = "oauth_certificate_transfer_integration requires oauth_integration to also be set."
+  }
+}
+
 variable "ldap_integration" {
   description = "Optional existing LDAP offer. Must be configured together with ldap_certificate_transfer_integration."
   type = object({
