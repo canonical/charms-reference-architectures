@@ -99,6 +99,14 @@ module "mongodb_replica_set" {
     kind = "offer"
     url  = module.cos.offers.loki_logging.url
   }
+  oauth_integration = var.oauth_integration == null ? null : {
+    kind = "offer"
+    url  = var.oauth_integration.url
+  }
+  oauth_certificate_transfer_integration = var.oauth_certificate_transfer_integration == null ? null : {
+    kind = "offer"
+    url  = var.oauth_certificate_transfer_integration.url
+  }
   ldap_integration = var.ldap_integration == null ? null : {
     kind = "offer"
     url  = var.ldap_integration.url
